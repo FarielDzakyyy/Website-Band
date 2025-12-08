@@ -1,0 +1,157 @@
+/* Fanbase styling - keep colors consistent with site theme */
+:root{
+    --main-color:#ffe600;
+    --accent-color:#ffcc00;
+    --bg-color:#0e0e0e;
+    --text-color:#fff;
+    --card-bg: rgba(255,255,255,0.03);
+}
+.body{ }
+body{ background: #0a0a0a; color: var(--text-color); font-family: Arial, Helvetica, sans-serif; margin:0; }
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(201, 102, 102, 0.1);
+}
+.logo { z-index: 10; }
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    font-size: 14px;
+    position: relative;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #c96, #ff9966);
+    transition: width 0.3s ease;
+}
+.nav-links li a.active,
+.nav-links li a:hover {
+    background: transparent;
+    color: #ff9966;
+}
+.nav-links li a.active::after,
+.nav-links li a:hover::after {
+    width: 80%;
+}
+.logo-img { height: 55px; vertical-align: middle; filter: drop-shadow(0 2px 8px rgba(201, 102, 102, 0.3)); }
+
+.fanbase-card{ display:flex; align-items:center; justify-content:center; padding:40px 20px; }
+.fanbase-outer{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px; border-radius:16px; display:flex; gap:20px; align-items:center; max-width:980px; width:100%; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.fanbase-avatar img{ width:140px; height:140px; border-radius:50%; object-fit:cover; border:6px solid var(--main-color); }
+.fanbase-info h2{ color:var(--main-color); margin:0 0 6px; }
+.fanbase-info p{ margin:0 0 12px; color:#ddd; }
+.btn{ display:inline-block; padding:10px 18px; background:#c96; color:#fff; text-decoration:none; border-radius:8px; font-weight:700; border:none; cursor:pointer; }
+.btn:hover{ background:#b85; transform:translateY(-2px); }
+.btn-login{ background: linear-gradient(to right,var(--main-color),var(--accent-color)); color:#000; padding:8px 12px; border-radius:10px; text-decoration:none; font-weight:700; }
+.btn-logout{ background:#1a1a1a; color:var(--main-color); border:1px solid var(--main-color); padding:8px 12px; border-radius:10px; cursor:pointer; }
+.fanbase-actions{ display:flex; gap:8px; margin:12px 0; }
+.value-input{ padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.02); color:#fff; width:100%; }
+
+/* Profile indicator in nav */
+.profile-indicator{ display:flex; align-items:center; gap:10px; padding:6px 8px; background: rgba(255,255,255,0.02); border-radius:8px; color:var(--text-color); text-decoration:none; }
+.profile-avatar-nav{ width:32px; height:32px; border-radius:50%; object-fit:cover; border:2px solid var(--main-color); }
+
+.footer-container{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:40px; max-width:1400px; margin:0 auto; }
+.footer-left{ flex:1 1 250px; }
+.footer-left img{ width:80px; margin-bottom:15px; filter: drop-shadow(0 2px 8px rgba(201, 102, 102, 0.3)); }
+.footer-left p{ font-size:15px; margin-bottom:15px; line-height:1.8; color:#aaa; }
+.footer-left hr{ border:none; border-top:1px solid rgba(255,255,255,0.1); margin:15px 0; width:100%; }
+.footer-left small{ font-size:13px; color:#888; line-height:1.6; }
+.footer-center{ flex:1 1 200px; }
+.footer-center h4{ margin-bottom:15px; font-size:17px; color:#ff9966; letter-spacing:1px; }
+.social-icons{ display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+.social-icons img{ width:30px; height:30px; cursor:pointer; transition: all 0.3s ease; filter: brightness(0.8); border-radius: 50%; }
+.social-icons img:hover{ transform: translateY(-5px) scale(1.15); filter: brightness(1.2) drop-shadow(0 5px 15px rgba(201, 102, 102, 0.5)); }
+.footer-center p{ margin-top:8px; font-size:14px; color:#aaa; }
+.footer-right{ flex:1 1 180px; }
+.footer-right h4{ margin-bottom:15px; font-size:17px; color:#ff9966; letter-spacing:1px; }
+.footer-right ul{ list-style:none; padding:0; }
+.footer-right li{ margin-bottom:10px; }
+.footer-right a{ text-decoration:none; color:#aaa; transition: all 0.3s ease; font-size:14px; position:relative; padding-left:15px; }
+.footer-right a::before{ content: "▸"; position:absolute; left:0; color:#c96; opacity:0; transition: all 0.3s ease; }
+.footer-right a:hover{ color:#ff9966; padding-left:20px; }
+.footer-right a:hover::before{ opacity:1; left:0; }
+.footer-bottom{ margin-top:40px; padding-top:20px; text-align:center; font-size:0.9em; color:#666; border-top:1px solid rgba(255,255,255,0.05); }
+footer{ background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%); color: #fff; padding: 50px 20px 30px; margin-top: 100px; box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.5); border-top: 1px solid rgba(201, 102, 102, 0.1); }
+/* Profile details rows */
+.profile-details{ margin-top:16px; }
+.profile-row{ display:flex; justify-content:space-between; gap:12px; padding:10px 14px; border-radius:10px; background: rgba(0,0,0,0.05); margin-bottom:10px; }
+.profile-row .label{ color:#cfc; opacity:0.85; width:36%; font-weight:600; }
+.profile-row .value{ color:#fff; width:64%; text-align:right; font-weight:500; }
+
+@media (max-width:720px){ .fanbase-outer{ flex-direction: column; text-align:center; } .profile-row{ flex-direction:column; align-items:flex-start; } .profile-row .value{ text-align:left; } }
+
+/* Responsive nav/footer parity with agenda */
+@media screen and (min-width: 1024px) and (max-width: 1399px) {
+    .navbar { padding: 15px 30px; }
+    .agenda-header { padding: 70px 20px 50px; }
+}
+
+@media screen and (max-width: 1023px) {
+    .navbar { padding: 15px 25px; }
+    .nav-links { gap: 15px; }
+    .agenda-header { padding: 60px 20px 40px; }
+    footer { padding: 40px 20px 25px; margin-top: 70px; }
+    .footer-container { flex-direction: column; text-align: center; gap: 30px; }
+    .footer-left, .footer-center, .footer-right { flex: 1 1 100%; }
+    .social-icons { justify-content: center; }
+    .footer-right a { padding-left: 0; }
+    .footer-right a:hover { padding-left: 0; }
+    .footer-right a::before { display: none; }
+}
+
+@media screen and (max-width: 768px) {
+    .navbar { flex-direction: column; padding: 15px 20px; gap: 15px; position: relative; }
+    .nav-links { width: 100%; justify-content: center; gap: 8px; }
+    .nav-links li a { font-size: 12px; padding: 6px 10px; }
+    .logo-img { height: 45px; }
+    .agenda-header { padding: 50px 15px 35px; }
+    footer { padding: 40px 20px 25px; margin-top: 70px; }
+    .footer-container { flex-direction: column; text-align: center; gap: 30px; }
+}
+
+@media screen and (max-width: 480px) {
+    .navbar { padding: 12px 15px; }
+    .nav-links { gap: 6px; }
+    .nav-links li a { font-size: 11px; padding: 5px 8px; }
+    .logo-img { height: 40px; }
+    .agenda-header { padding: 40px 15px 30px; }
+    footer { padding: 35px 15px 20px; margin-top: 60px; }
+    .footer-left img { width: 65px; }
+    .footer-bottom { font-size: 0.85em; }
+}
+
+/* FANBASE HEADER (same as member) */
+.agenda-header{ text-align: center; padding: 80px 20px 60px; max-width: 1400px; margin: 0 auto; position: relative; }
+.agenda-header::before{ content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 400px; height: 400px; background: radial-gradient(circle, rgba(201, 102, 102, 0.1) 0%, rgba(255, 153, 102, 0.05) 30%, transparent 70%); z-index: -1; animation: pulse 4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.5; } 50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; } }
+.agenda-header h1{ font-size: clamp(2.5em, 6vw, 4em); margin-bottom: 20px; font-weight: 900; background: linear-gradient(135deg, #c96 0%, #ff9966 50%, #ffcc99 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 4px; text-transform: uppercase; position: relative; display: inline-block; }
+.agenda-header h1::after { content: ""; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 120px; height: 4px; background: linear-gradient(90deg, transparent, #c96, transparent); border-radius: 2px; }
