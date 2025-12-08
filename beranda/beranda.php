@@ -54,8 +54,10 @@ $merch = $berandaData['merch'] ?? [];
                 <li><a href="../music/music.php">MUSIC</a></li>
                 <li><a href="../agenda/agenda.php">AGENDA</a></li>
                 <li><a href="../gallery/gallery.php">GALLERY</a></li>
+                <li><a href="../fanbase/fanbase.php">FANBASE</a></li>
                 <li><a href="../merch/merch.php">MERCH</a></li>
                 <li><a href="../Booking/booking.php">BOOKING</a></li>
+                <li><a href="../Register_dan_login/login.php">LOGIN</a></li>
             </ul>
         </nav>
     </header>

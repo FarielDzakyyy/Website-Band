@@ -1,152 +1,176 @@
-// Fanbase page front-end logic
-document.addEventListener('DOMContentLoaded', function(){
-    const isLoggedIn = localStorage.getItem('isFanLoggedIn') === 'true';
-    const username = localStorage.getItem('fanbaseUsername') || localStorage.getItem('lastLoginUsername') || 'Fanbase';
-    const fullname = localStorage.getItem('fanbaseFullName') || '';
-    const gender = localStorage.getItem('fanbaseGender') || '';
-    const city = localStorage.getItem('fanbaseCity') || '';
-    const email = localStorage.getItem('fanbaseEmail') || '';
-    const avatar = localStorage.getItem('fanbaseAvatar') || '../kumpulan foto dan icon/logo ds.png';
+// Fanbase page - front-end interactive behavior only
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
 
-    const card = document.getElementById('fanbaseCard');
-    const btnLogin = document.getElementById('fb-login-btn');
-    const btnLogout = document.getElementById('fb-logout-btn');
+  // Elements
+  const fbUsernameInput = document.getElementById('fb-username-input');
+  const fbAvatarPreview = document.getElementById('fb-avatar-preview');
+  const fbAvatarInput = document.getElementById('fb-avatar-input');
+  const fbAvatarFilename = document.getElementById('fb-avatar-filename');
+  const fbAvatarRemove = document.getElementById('fb-avatar-remove');
+  const fbProfileForm = document.getElementById('fb-profile-form');
+  const fullnameInput = document.getElementById('fb-fullname-input');
+  const emailInput = document.getElementById('fb-email-input');
+  const phoneInput = document.getElementById('fb-phone-input');
+  const addressInput = document.getElementById('fb-address-input');
+  const fbSaveBtn = document.getElementById('fb-save-btn');
 
-    const fbUsernameEl = document.getElementById('fb-username');
-    const fbAvatarEl = document.getElementById('fb-avatar');
-    const fbProfileDetails = document.getElementById('fb-profile-details');
-    const fbUsernameVal = document.getElementById('fb-username-val');
-    const fbFullnameVal = document.getElementById('fb-fullname-val');
-    const fbGenderVal = document.getElementById('fb-gender-val');
-    const fbCityVal = document.getElementById('fb-city-val');
-    const fbEmailVal = document.getElementById('fb-email-val');
+  const navProfileItem = document.getElementById('nav-profile-item');
+  const navProfileBtn = document.getElementById('nav-profile-btn');
+  const navProfileMenu = document.getElementById('nav-profile-menu');
+  const navProfileName = document.getElementById('nav-profile-name');
+  const navProfileAvatar = navProfileItem ? navProfileItem.querySelector('.profile-avatar-nav') : null;
 
-    // If DOM nodes are missing, abort gracefully
-    if (!fbUsernameEl || !fbAvatarEl || !fbProfileDetails) return;
+  // Config
+  const DEFAULT_AVATAR = '../kumpulan foto dan icon/logo ds.png';
+  const MAX_FILE_SIZE = 4 * 1024 * 1024; // 4MB
 
-    // If not logged in, redirect away (frontend-only)
-    if (!isLoggedIn) {
-        window.location.href = '../beranda/beranda.php';
-        return;
+  if (!fbAvatarPreview || !fbAvatarInput || !fbProfileForm) return; // essential nodes
+
+  // Load data from localStorage if present
+  const username = localStorage.getItem('fanbaseUsername') || localStorage.getItem('lastLoginUsername') || '';
+  const fullname = localStorage.getItem('fanbaseFullName') || '';
+  const email = localStorage.getItem('fanbaseEmail') || '';
+  const phone = localStorage.getItem('fanbasePhone') || '';
+  const address = localStorage.getItem('fanbaseAddress') || '';
+  const avatar = localStorage.getItem('fanbaseAvatar') || DEFAULT_AVATAR;
+
+  if (fbUsernameInput) fbUsernameInput.value = username;
+  if (fullnameInput) fullnameInput.value = fullname;
+  if (emailInput) emailInput.value = email;
+  if (phoneInput) phoneInput.value = phone;
+  if (addressInput) addressInput.value = address;
+  fbAvatarPreview.src = avatar;
+  if (fbAvatarFilename) fbAvatarFilename.textContent = (avatar && avatar !== DEFAULT_AVATAR) ? 'Uploaded' : '';
+  if (fbAvatarRemove) fbAvatarRemove.style.display = (avatar && avatar !== DEFAULT_AVATAR) ? 'inline-block' : 'none';
+
+  // Update nav profile (if present) — no conditions
+  if (navProfileAvatar) navProfileAvatar.src = avatar;
+  if (navProfileName) navProfileName.textContent = fullname || username || 'Nama Pengguna';
+
+  // Helper: format file size
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  // Handle file selection and update preview + localStorage
+  function handleFile(file) {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('Silakan pilih file gambar (jpg/png).');
+      return;
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      alert('Ukuran file terlalu besar. Maksimal: ' + formatSize(MAX_FILE_SIZE));
+      return;
     }
 
-    // User is logged in: populate values from localStorage
-    fbUsernameEl.textContent = username;
-    fbUsernameVal.textContent = username;
-    fbFullnameVal.textContent = fullname || '-';
-    fbGenderVal.textContent = gender || '-';
-    fbCityVal.textContent = city || '-';
-    fbEmailVal.textContent = email || '-';
-    fbAvatarEl.src = avatar;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      fbAvatarPreview.src = e.target.result;
+      localStorage.setItem('fanbaseAvatar', e.target.result);
+      if (fbAvatarFilename) fbAvatarFilename.textContent = file.name + ' (' + formatSize(file.size) + ')';
+      if (fbAvatarRemove) fbAvatarRemove.style.display = 'inline-block';
+      if (navProfileAvatar) navProfileAvatar.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
 
-    if (btnLogin) btnLogin.style.display = 'none';
-    if (btnLogout) btnLogout.style.display = 'inline-block';
-    const fbEditBtn = document.getElementById('fb-edit-btn');
-    if (fbEditBtn) fbEditBtn.style.display = 'inline-block';
-    fbProfileDetails.style.display = 'block';
+  // Click preview to open chooser
+  fbAvatarPreview.addEventListener('click', () => fbAvatarInput.click());
 
-    // nav placeholder: show profile indicator or login
-    let navWrap = document.getElementById('nav-login-wrap') || document.getElementById('nav-login') || document.getElementById('nav-login-placeholder');
-    if (navWrap) {
-        const usernameShort = (username && username.length > 16) ? username.slice(0, 15) + '…' : username;
-        navWrap.innerHTML = `<a href="../fanbase/fanbase.php" class="profile-indicator"><img src="${avatar}" class="profile-avatar-nav" alt="avatar"><span class="profile-name">${usernameShort}</span></a>`;
-    }
+  // File input change
+  fbAvatarInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    handleFile(file);
+  });
 
-    // Logout behavior
-    if (btnLogout) btnLogout.addEventListener('click', () => {
-        localStorage.removeItem('isFanLoggedIn');
-        localStorage.removeItem('fanbaseUsername');
-        localStorage.removeItem('fanbaseEmail');
-        localStorage.removeItem('fanbaseAvatar');
-        localStorage.removeItem('fanbaseFavorite');
-        localStorage.removeItem('fanbaseSince');
-        localStorage.removeItem('fanbaseFullName');
-        localStorage.removeItem('fanbaseGender');
-        localStorage.removeItem('fanbaseCity');
-
-        try{
-            fetch('../Register dan login/logout.php', { method: 'GET', credentials: 'same-origin' });
-        } catch(e){}
-
-        window.location.href = '../beranda/beranda.php';
+  // Drag & drop
+  const previewContainer = fbAvatarPreview.parentElement;
+  if (previewContainer) {
+    previewContainer.addEventListener('dragover', (ev) => {
+      ev.preventDefault();
+      previewContainer.classList.add('drag-over');
     });
+    previewContainer.addEventListener('dragleave', (ev) => {
+      ev.preventDefault();
+      previewContainer.classList.remove('drag-over');
+    });
+    previewContainer.addEventListener('drop', (ev) => {
+      ev.preventDefault();
+      previewContainer.classList.remove('drag-over');
+      const file = ev.dataTransfer.files && ev.dataTransfer.files[0];
+      handleFile(file);
+    });
+  }
 
-    // Edit profile capabilities (frontend-only)
-    const fbSaveBtn = document.getElementById('fb-save-btn');
-    const fbCancelBtn = document.getElementById('fb-cancel-btn');
-    const fullnameInput = document.getElementById('fb-fullname-input');
-    const genderInput = document.getElementById('fb-gender-input');
-    const cityInput = document.getElementById('fb-city-input');
-    const emailInput = document.getElementById('fb-email-input');
+  // Remove avatar -> reset to default
+  if (fbAvatarRemove) {
+    fbAvatarRemove.addEventListener('click', () => {
+      fbAvatarPreview.src = DEFAULT_AVATAR;
+      localStorage.removeItem('fanbaseAvatar');
+      if (fbAvatarFilename) fbAvatarFilename.textContent = '';
+      fbAvatarRemove.style.display = 'none';
+      if (navProfileAvatar) navProfileAvatar.src = DEFAULT_AVATAR;
+    });
+  }
 
-    function enterEditMode(){
-        // fill inputs with current values
-        fullnameInput.value = localStorage.getItem('fanbaseFullName') || '';
-        genderInput.value = localStorage.getItem('fanbaseGender') || '';
-        cityInput.value = localStorage.getItem('fanbaseCity') || '';
-        emailInput.value = localStorage.getItem('fanbaseEmail') || '';
-        // hide text, show inputs
-        document.getElementById('fb-fullname-val').style.display='none';
-        document.getElementById('fb-gender-val').style.display='none';
-        document.getElementById('fb-city-val').style.display='none';
-        document.getElementById('fb-email-val').style.display='none';
-        fullnameInput.style.display = 'block';
-        genderInput.style.display = 'block';
-        cityInput.style.display = 'block';
-        emailInput.style.display = 'block';
-        if (fbEditBtn) fbEditBtn.style.display = 'none';
-        if (fbSaveBtn) fbSaveBtn.style.display = 'inline-block';
-        if (fbCancelBtn) fbCancelBtn.style.display = 'inline-block';
+  // Save profile form — purely front-end
+  fbProfileForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (fullnameInput) localStorage.setItem('fanbaseFullName', fullnameInput.value || '');
+    if (emailInput) localStorage.setItem('fanbaseEmail', emailInput.value || '');
+    if (phoneInput) localStorage.setItem('fanbasePhone', phoneInput.value || '');
+    if (addressInput) localStorage.setItem('fanbaseAddress', addressInput.value || '');
+    if (fbUsernameInput && fbUsernameInput.value) localStorage.setItem('fanbaseUsername', fbUsernameInput.value);
+    // Update nav display
+    if (navProfileName) navProfileName.textContent = fullnameInput.value || (fbUsernameInput && fbUsernameInput.value) || 'Nama Pengguna';
+    const oldText = fbSaveBtn ? fbSaveBtn.textContent : null;
+    if (fbSaveBtn) fbSaveBtn.textContent = 'Tersimpan ✓';
+    setTimeout(() => { if (fbSaveBtn) fbSaveBtn.textContent = oldText || 'Simpan'; }, 1200);
+  });
+
+  // Logout behavior (frontend-only only) — remove stored keys
+  const profileLogout = document.getElementById('profile-logout');
+  if (profileLogout) profileLogout.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    localStorage.removeItem('isFanLoggedIn');
+    localStorage.removeItem('fanbaseUsername');
+    localStorage.removeItem('fanbaseEmail');
+    localStorage.removeItem('fanbaseAvatar');
+    localStorage.removeItem('fanbaseFavorite');
+    localStorage.removeItem('fanbaseSince');
+    localStorage.removeItem('fanbaseFullName');
+    localStorage.removeItem('fanbaseGender');
+    localStorage.removeItem('fanbaseCity');
+    window.location.href = '../beranda/beranda.php';
+  });
+
+  // Per-page nav profile toggle
+  if (navProfileBtn && navProfileMenu && navProfileItem) {
+    navProfileBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      navProfileItem.classList.toggle('open');
+      const isOpen = navProfileItem.classList.contains('open');
+      navProfileMenu.setAttribute('aria-hidden', String(!isOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!navProfileItem.contains(e.target) && navProfileItem.classList.contains('open')) {
+        navProfileItem.classList.remove('open');
+        navProfileMenu.setAttribute('aria-hidden', 'true');
+      }
+    });
+  }
+
+  // Update values if storage changes (optional, keep UI updated across tabs)
+  window.addEventListener('storage', function (e) {
+    if (!e.key || e.key.indexOf('fanbase') !== 0) return;
+    if (e.key === 'fanbaseAvatar') {
+      fbAvatarPreview.src = localStorage.getItem('fanbaseAvatar') || DEFAULT_AVATAR;
+      if (navProfileAvatar) navProfileAvatar.src = fbAvatarPreview.src;
     }
-
-    function exitEditMode(saved){
-        const full = saved ? (fullnameInput.value || '') : (localStorage.getItem('fanbaseFullName') || '');
-        const gend = saved ? (genderInput.value || '') : (localStorage.getItem('fanbaseGender') || '');
-        const cit = saved ? (cityInput.value || '') : (localStorage.getItem('fanbaseCity') || '');
-        const em = saved ? (emailInput.value || '') : (localStorage.getItem('fanbaseEmail') || '');
-
-        document.getElementById('fb-fullname-val').textContent = full || '-';
-        document.getElementById('fb-gender-val').textContent = gend || '-';
-        document.getElementById('fb-city-val').textContent = cit || '-';
-        document.getElementById('fb-email-val').textContent = em || '-';
-
-        fullnameInput.style.display = 'none';
-        genderInput.style.display = 'none';
-        cityInput.style.display = 'none';
-        emailInput.style.display = 'none';
-        document.getElementById('fb-fullname-val').style.display='block';
-        document.getElementById('fb-gender-val').style.display='block';
-        document.getElementById('fb-city-val').style.display='block';
-        document.getElementById('fb-email-val').style.display='block';
-        if (fbEditBtn) fbEditBtn.style.display = 'inline-block';
-        if (fbSaveBtn) fbSaveBtn.style.display = 'none';
-        if (fbCancelBtn) fbCancelBtn.style.display = 'none';
-    }
-
-    const fbEditBtnEl = document.getElementById('fb-edit-btn');
-    if (fbEditBtnEl){
-        fbEditBtnEl.addEventListener('click', (e)=>{ e.preventDefault(); enterEditMode(); });
-    }
-    if (fbCancelBtn){
-        fbCancelBtn.addEventListener('click', (e)=>{ e.preventDefault(); exitEditMode(false); });
-    }
-    if (fbSaveBtn){
-        fbSaveBtn.addEventListener('click', (e)=>{
-            e.preventDefault();
-            localStorage.setItem('fanbaseFullName', fullnameInput.value || '');
-            localStorage.setItem('fanbaseGender', genderInput.value || '');
-            localStorage.setItem('fanbaseCity', cityInput.value || '');
-            localStorage.setItem('fanbaseEmail', emailInput.value || '');
-            exitEditMode(true);
-        });
-    }
-
-});
-
-// Also update on storage changes so nav/values refresh
-window.addEventListener('storage', function(e){
-    if (e.key && e.key.indexOf('fanbase') !== -1) {
-        // reload current page to refresh values (simpler for now)
-        window.location.reload();
-    }
+    if (e.key === 'fanbaseFullName' && navProfileName) navProfileName.textContent = localStorage.getItem('fanbaseFullName') || '';
+  });
 });
