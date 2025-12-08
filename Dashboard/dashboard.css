@@ -1,0 +1,723 @@
+/* =============================
+   GLOBAL STYLE
+============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  background: #f5f7fa;
+  color: #333;
+  overflow: hidden; /* tetap hidden agar tidak double scrollbar */
+}
+
+/* =============================
+   SIDEBAR
+============================= */
+.sidebar {
+  width: 260px;
+  background: #1e1e2f;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-y: auto; /* 🔹 Tambahkan scrollbar vertikal */
+  scrollbar-width: thin;
+  scrollbar-color: #444 #1e1e2f;
+}
+
+/* ---------- LOGO ---------- */
+.sidebar .logo {
+  text-align: center;
+  padding: 20px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .logo img {
+  width: 70px;
+  height: auto;
+}
+
+.sidebar .logo h2 {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sidebar .logo small {
+  color: #aaa;
+}
+
+/* ---------- MENU ---------- */
+.sidebar .menu {
+  list-style: none;
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.sidebar .menu li {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.sidebar .menu li:hover {
+  background: #34344e;
+  transform: translateX(4px);
+}
+
+.sidebar .menu li.active {
+  background: chocolate;
+}
+
+/* ---------- LOGOUT BUTTON ---------- */
+.sidebar .logout {
+  background: #ff4b5c;
+  color: #fff;
+  border: none;
+  padding: 10px 0;
+  width: 85%;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  margin: 12px auto;
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sidebar .logout:hover {
+  background: #ff3241;
+}
+
+/* =============================
+   MAIN CONTENT AREA
+============================= */
+.main {
+  flex: 1;
+  margin-left: 260px;
+  background: #f5f7fa;
+  overflow-y: auto; /* 🔹 Scroll di area utama */
+  height: 100vh;
+  padding: 25px 35px;
+  scrollbar-width: thin;
+  scrollbar-color: #bbb #f5f7fa;
+}
+
+/* ---------- TOPBAR ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.topbar h1 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #222;
+}
+
+.admin-info p {
+  background: chocolate;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 25px;
+  font-size: 14px;
+}
+
+/* ---------- DASHBOARD CARDS ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  color: #555;
+  font-size: 16px;
+}
+
+.card .value {
+  font-size: 28px;
+  font-weight: bold;
+  color: chocolate;
+  margin-top: 10px;
+}
+
+/* ---------- TABLE SECTION ---------- */
+.content-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-top: 25px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.data-table th,
+.data-table td {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 10px;
+  text-align: left;
+}
+
+.data-table th {
+  background: #f0f3fa;
+  font-weight: 600;
+  color: #333;
+}
+
+.data-table tbody tr:hover {
+  background: #f9fbff;
+}
+
+/* ---------- FORM STYLE ---------- */
+input[type="text"],
+textarea,
+input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+button {
+  background: chocolate;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: chocolate;
+}
+
+/* ---------- GALLERY PREVIEW ---------- */
+.gallery-preview {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.gallery-preview img {
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .main {
+    margin-left: 200px;
+  }
+
+  .topbar h1 {
+    font-size: 20px;
+  }
+
+  .card .value {
+    font-size: 22px;
+  }
+}
+
+.btn-visit-site {
+  background: #007bff;
+  color: white;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn-visit-site:hover {
+  background: #0056b3;
+}
+
+.btn-visit-site {
+  background: #007bff;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-left: 20px;
+}
+.btn-visit-site:hover {
+  background: #0056b3;
+}
+
+/* ==================== MERCH DASHBOARD STYLES ==================== */
+.merch-dashboard-container {
+  padding: 0;
+}
+
+.merch-dashboard-container .container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.merch-dashboard-container .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, #1e1e1e 0%, #2b2b2b 100%);
+  border-radius: 12px;
+  border-left: 4px solid #d6792f;
+}
+
+.merch-dashboard-container .header h1 {
+  color: #d6792f;
+  font-size: 1.8rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.merch-dashboard-container .btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.merch-dashboard-container .btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.merch-dashboard-container .btn-primary {
+  background: linear-gradient(135deg, #d6792f 0%, #e6893c 100%);
+  color: white;
+}
+
+.merch-dashboard-container .btn-primary:hover {
+  background: linear-gradient(135deg, #c56a1f 0%, #d6792f 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(214, 121, 47, 0.3);
+}
+
+.merch-dashboard-container .btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.merch-dashboard-container .btn-secondary:hover {
+  background: #5a6268;
+}
+
+.merch-dashboard-container .filter-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  padding: 0 20px;
+}
+
+.merch-dashboard-container .tab-btn {
+  padding: 10px 20px;
+  background: #2b2b2b;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #ccc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.merch-dashboard-container .tab-btn:hover {
+  background: #333;
+  border-color: #555;
+}
+
+.merch-dashboard-container .tab-btn.active {
+  background: linear-gradient(135deg, #d6792f 0%, #e6893c 100%);
+  color: white;
+  border-color: #d6792f;
+}
+
+.merch-dashboard-container .products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.merch-dashboard-container .product-card {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2b2b2b 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #333;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.merch-dashboard-container .product-card:hover {
+  transform: translateY(-5px);
+  border-color: #d6792f;
+  box-shadow: 0 10px 25px rgba(214, 121, 47, 0.2);
+}
+
+.merch-dashboard-container .category-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, #d6792f 0%, #e6893c 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  z-index: 10;
+}
+
+.merch-dashboard-container .product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #111;
+}
+
+.merch-dashboard-container .product-info {
+  padding: 20px;
+}
+
+.merch-dashboard-container .product-name {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.merch-dashboard-container .product-price {
+  font-size: 1.3rem;
+  color: #d6792f;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.merch-dashboard-container .stock-info {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.merch-dashboard-container .stock-available {
+  background: rgba(40, 167, 69, 0.15);
+  color: #28a745;
+  border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.merch-dashboard-container .stock-low {
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.merch-dashboard-container .stock-out {
+  background: rgba(220, 53, 69, 0.15);
+  color: #dc3545;
+  border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.merch-dashboard-container .size-stock {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.merch-dashboard-container .product-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.merch-dashboard-container .btn-edit {
+  background: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+  border: 1px solid #ffc107;
+  padding: 8px 15px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.merch-dashboard-container .btn-edit:hover {
+  background: #ffc107;
+  color: #000;
+}
+
+.merch-dashboard-container .btn-danger {
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+  border: 1px solid #dc3545;
+  padding: 8px 15px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.merch-dashboard-container .btn-danger:hover {
+  background: #dc3545;
+  color: white;
+}
+
+.merch-dashboard-container .empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #aaa;
+  grid-column: 1 / -1;
+}
+
+.merch-dashboard-container .empty-icon {
+  font-size: 4em;
+  margin-bottom: 15px;
+  opacity: 0.5;
+}
+
+.merch-dashboard-container .loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #d6792f;
+  grid-column: 1 / -1;
+}
+
+.merch-dashboard-container .loading-spinner {
+  border: 3px solid rgba(214, 121, 47, 0.3);
+  border-top: 3px solid #d6792f;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Modal Styles untuk Dashboard */
+.merch-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+.merch-modal-content {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2b2b2b 100%);
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #444;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.merch-modal .close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 28px;
+  color: #aaa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.merch-modal .close:hover {
+  color: #dc3545;
+  background: rgba(220, 53, 69, 0.1);
+  transform: rotate(90deg);
+}
+
+.merch-form-group {
+  margin-bottom: 20px;
+}
+
+.merch-form-group label {
+  display: block;
+  color: #d6792f;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.merch-form-group input,
+.merch-form-group textarea,
+.merch-form-group select {
+  width: 100%;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.merch-form-group input:focus,
+.merch-form-group textarea:focus,
+.merch-form-group select:focus {
+  outline: none;
+  border-color: #d6792f;
+  box-shadow: 0 0 10px rgba(214, 121, 47, 0.2);
+}
+
+.merch-form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.merch-size-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.merch-size-input-group {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #444;
+}
+
+.merch-size-input-group label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #aaa;
+}
+
+.merch-size-input-group input {
+  padding: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.merch-image-preview {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.merch-image-preview img {
+  max-width: 250px;
+  border-radius: 8px;
+  border: 1px solid #444;
+}
+
+.merch-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #444;
+}
+
+.merch-form-actions button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .merch-dashboard-container .products-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .merch-dashboard-container .header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .merch-dashboard-container .btn-group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .merch-modal-content {
+    margin: 20px;
+    padding: 20px;
+  }
+}
