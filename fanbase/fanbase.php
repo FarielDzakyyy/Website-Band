@@ -54,8 +54,16 @@
               <img src="../kumpulan foto dan icon/logo ds.png" alt="Avatar" id="fb-avatar-preview">
             </div>
             <div class="file-input-row">
-              <input type="file" id="fb-avatar-input" accept="image/*">
-              <span id="fb-avatar-filename"></span>
+              <input type="file" id="fb-avatar-input" accept="image/*" style="display:none;" aria-hidden="true">
+              <label for="fb-avatar-input" id="fb-avatar-choose" class="file-choose-btn" title="Pilih foto profil" tabindex="0">
+                <!-- inline SVG camera icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span class="btn-text">Pilih Foto</span>
+              </label>
+              <span id="fb-avatar-filename" class="file-chosen-name"></span>
               <button type="button" id="fb-avatar-remove" class="file-remove-btn" style="display:none;">Hapus</button>
             </div>
           </div>

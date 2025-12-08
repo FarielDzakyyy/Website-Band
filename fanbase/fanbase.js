@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const fbAvatarPreview = document.getElementById('fb-avatar-preview');
   const fbAvatarInput = document.getElementById('fb-avatar-input');
   const fbAvatarFilename = document.getElementById('fb-avatar-filename');
+  const fbAvatarChoose = document.getElementById('fb-avatar-choose');
   const fbAvatarRemove = document.getElementById('fb-avatar-remove');
   const fbProfileForm = document.getElementById('fb-profile-form');
   const fullnameInput = document.getElementById('fb-fullname-input');
@@ -80,11 +81,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Click preview to open chooser
   fbAvatarPreview.addEventListener('click', () => fbAvatarInput.click());
+  // Label keyboard activation
+  if (fbAvatarChoose) {
+    fbAvatarChoose.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fbAvatarInput.click();
+      }
+    });
+  }
 
   // File input change
   fbAvatarInput.addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
     handleFile(file);
+    // give the chosen name a good UX: show filename or 'Uploaded'
+    if (file && fbAvatarFilename) fbAvatarFilename.textContent = file.name + ' (' + formatSize(file.size) + ')';
   });
 
   // Drag & drop
@@ -114,6 +126,8 @@ document.addEventListener('DOMContentLoaded', function () {
       if (fbAvatarFilename) fbAvatarFilename.textContent = '';
       fbAvatarRemove.style.display = 'none';
       if (navProfileAvatar) navProfileAvatar.src = DEFAULT_AVATAR;
+      // Move focus back to choose button for accessibility
+      if (fbAvatarChoose) fbAvatarChoose.focus();
     });
   }
 
