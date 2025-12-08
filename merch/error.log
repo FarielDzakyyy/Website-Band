@@ -1,0 +1,116 @@
+[05-Dec-2025 16:48:37 Asia/Jakarta] Processing payment for order: DS-20251205164837-1016, Total: 450000
+[05-Dec-2025 16:48:37 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251205164837-1016","gross_amount":450000},"customer_details":{"first_name":"nav","email":"navdhif321@gmail.com","phone":"081227207982","shipping_address":{"first_name":"nav","phone":"081227207982","address":"wegwg"}},"item_details":[{"id":3,"price":150000,"quantity":3,"name":"kaos (Size: L)"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[05-Dec-2025 16:48:37 Asia/Jakarta] Midtrans Response Code: 201
+[05-Dec-2025 16:48:37 Asia/Jakarta] Midtrans Response: {"token":"5e9eb69f-d5a4-498f-8f88-c36fea099da5","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/5e9eb69f-d5a4-498f-8f88-c36fea099da5"}
+[05-Dec-2025 16:48:37 Asia/Jakarta] CURL Error: 
+[05-Dec-2025 16:51:05 Asia/Jakarta] Processing payment for order: DS-20251205165105-9390, Total: 1000
+[05-Dec-2025 16:51:05 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251205165105-9390","gross_amount":1000},"customer_details":{"first_name":"nav","email":"navdhif321@gmail.com","phone":"081227207982","shipping_address":{"first_name":"nav","phone":"081227207982","address":"jhg"}},"item_details":[{"id":4,"price":1000,"quantity":1,"name":"kaos dua serupa (Size: L)"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[05-Dec-2025 16:51:05 Asia/Jakarta] Midtrans Response Code: 201
+[05-Dec-2025 16:51:05 Asia/Jakarta] Midtrans Response: {"token":"0a7acb2d-8203-4e23-966d-80ce0f4cc2d4","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/0a7acb2d-8203-4e23-966d-80ce0f4cc2d4"}
+[05-Dec-2025 16:51:05 Asia/Jakarta] CURL Error: 
+[05-Dec-2025 16:55:04 Asia/Jakarta] Processing payment for order: DS-20251205165504-6945, Total: 100000
+[05-Dec-2025 16:55:04 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251205165504-6945","gross_amount":100000},"customer_details":{"first_name":"nav","email":"sayunotu@gmail.com","phone":"081227207982","shipping_address":{"first_name":"nav","phone":"081227207982","address":"hdydyrtd"}},"item_details":[{"id":5,"price":100000,"quantity":1,"name":"karyrd"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[05-Dec-2025 16:55:04 Asia/Jakarta] Midtrans Response Code: 201
+[05-Dec-2025 16:55:04 Asia/Jakarta] Midtrans Response: {"token":"6e3d0508-7907-490a-9f3e-b8914e7b7e7b","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/6e3d0508-7907-490a-9f3e-b8914e7b7e7b"}
+[05-Dec-2025 16:55:04 Asia/Jakarta] CURL Error: 
+[05-Dec-2025 16:56:32 Asia/Jakarta] Processing payment for order: DS-20251205165632-8789, Total: 1000
+[05-Dec-2025 16:56:32 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251205165632-8789","gross_amount":1000},"customer_details":{"first_name":"nav","email":"sayunotu@gmail.com","phone":"081227207982","shipping_address":{"first_name":"nav","phone":"081227207982","address":"hdydyrtd"}},"item_details":[{"id":4,"price":1000,"quantity":1,"name":"kaos dua serupa (Size: L)"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[05-Dec-2025 16:56:32 Asia/Jakarta] Midtrans Response Code: 201
+[05-Dec-2025 16:56:32 Asia/Jakarta] Midtrans Response: {"token":"4e6d424a-81b8-4fde-85b4-ad7635276e9a","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/4e6d424a-81b8-4fde-85b4-ad7635276e9a"}
+[05-Dec-2025 16:56:32 Asia/Jakarta] CURL Error: 
+[05-Dec-2025 16:58:18 Asia/Jakarta] Processing payment for order: DS-20251205165818-8014, Total: 1000
+[05-Dec-2025 16:58:18 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251205165818-8014","gross_amount":1000},"customer_details":{"first_name":"nav","email":"navdhif321@gmail.com","phone":"081227207982","shipping_address":{"first_name":"nav","phone":"081227207982","address":"nav"}},"item_details":[{"id":4,"price":1000,"quantity":1,"name":"kaos dua serupa (Size: L)"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[05-Dec-2025 16:58:18 Asia/Jakarta] Midtrans Response Code: 201
+[05-Dec-2025 16:58:18 Asia/Jakarta] Midtrans Response: {"token":"f0fcc5c4-3051-4530-b97a-cb4766d69385","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/f0fcc5c4-3051-4530-b97a-cb4766d69385"}
+[05-Dec-2025 16:58:18 Asia/Jakarta] CURL Error: 
+[05-Dec-2025 16:59:02 Asia/Jakarta] Processing payment for order: DS-20251205165902-6147, Total: 1000
+[05-Dec-2025 16:59:02 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251205165902-6147","gross_amount":1000},"customer_details":{"first_name":"nav","email":"navdhif77@gmail.com","phone":"081227207982","shipping_address":{"first_name":"nav","phone":"081227207982","address":"d"}},"item_details":[{"id":4,"price":1000,"quantity":1,"name":"kaos dua serupa (Size: L)"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[05-Dec-2025 16:59:02 Asia/Jakarta] Midtrans Response Code: 201
+[05-Dec-2025 16:59:02 Asia/Jakarta] Midtrans Response: {"token":"2cbdbdbb-9030-49a3-aef2-f7741d86514e","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/2cbdbdbb-9030-49a3-aef2-f7741d86514e"}
+[05-Dec-2025 16:59:02 Asia/Jakarta] CURL Error: 
+[05-Dec-2025 16:59:32 Asia/Jakarta] Processing payment for order: DS-20251205165932-8025, Total: 1000
+[05-Dec-2025 16:59:32 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251205165932-8025","gross_amount":1000},"customer_details":{"first_name":"nav","email":"navdhif77@gmail.com","phone":"d","shipping_address":{"first_name":"nav","phone":"d","address":"d"}},"item_details":[{"id":4,"price":1000,"quantity":1,"name":"kaos dua serupa (Size: L)"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[05-Dec-2025 16:59:32 Asia/Jakarta] Midtrans Response Code: 201
+[05-Dec-2025 16:59:32 Asia/Jakarta] Midtrans Response: {"token":"d3b8f1f5-f143-4ac3-9d32-8e4a9ff59bab","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/d3b8f1f5-f143-4ac3-9d32-8e4a9ff59bab"}
+[05-Dec-2025 16:59:32 Asia/Jakarta] CURL Error: 
+[05-Dec-2025 17:01:24 Asia/Jakarta] Processing payment for order: DS-20251205170124-9055, Total: 1000
+[05-Dec-2025 17:01:24 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251205170124-9055","gross_amount":1000},"customer_details":{"first_name":"nav","email":"navdhif77@gmail.com","phone":"d","shipping_address":{"first_name":"nav","phone":"d","address":"d"}},"item_details":[{"id":4,"price":1000,"quantity":1,"name":"kaos dua serupa (Size: L)"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[05-Dec-2025 17:01:24 Asia/Jakarta] Midtrans Response Code: 201
+[05-Dec-2025 17:01:24 Asia/Jakarta] Midtrans Response: {"token":"0cc49d9b-0fc2-4f43-befe-415a1e87fc0e","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/0cc49d9b-0fc2-4f43-befe-415a1e87fc0e"}
+[05-Dec-2025 17:01:24 Asia/Jakarta] CURL Error: 
+[07-Dec-2025 16:53:32 Asia/Jakarta] Processing payment for order: DS-20251207165332-2488, Total: 152000
+[07-Dec-2025 16:53:32 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251207165332-2488","gross_amount":152000},"customer_details":{"first_name":"nav","email":"navdhif321@gmail.com","phone":"081227207982","shipping_address":{"first_name":"nav","phone":"081227207982","address":"nab"}},"item_details":[{"id":4,"price":1000,"quantity":2,"name":"kaos dua serupa (Size: L)"},{"id":6,"price":150000,"quantity":1,"name":"kaos (Size: S)"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[07-Dec-2025 16:53:32 Asia/Jakarta] Midtrans Response Code: 201
+[07-Dec-2025 16:53:32 Asia/Jakarta] Midtrans Response: {"token":"cab3155f-c4a1-4532-bd48-7ced782645ba","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/cab3155f-c4a1-4532-bd48-7ced782645ba"}
+[07-Dec-2025 16:53:32 Asia/Jakarta] CURL Error: 
+[07-Dec-2025 17:07:35 Asia/Jakarta] Processing payment for order: DS-20251207170735-6529, Total: 152000
+[07-Dec-2025 17:07:35 Asia/Jakarta] Midtrans Request: {"transaction_details":{"order_id":"DS-20251207170735-6529","gross_amount":152000},"customer_details":{"first_name":"nav","email":"navdhif77@gmail.com","phone":"081227200","shipping_address":{"first_name":"nav","phone":"081227200","address":"rs"}},"item_details":[{"id":4,"price":1000,"quantity":2,"name":"kaos dua serupa (Size: L)"},{"id":6,"price":150000,"quantity":1,"name":"kaos (Size: S)"}],"callbacks":{"finish":"http:\/\/localhost\/Website-Band\/merch\/payment_success.php"}}
+[07-Dec-2025 17:07:36 Asia/Jakarta] Midtrans Response Code: 201
+[07-Dec-2025 17:07:36 Asia/Jakarta] Midtrans Response: {"token":"dc410813-2155-4eb9-9911-f223ed49916d","redirect_url":"https://app.sandbox.midtrans.com/snap/v4/redirection/dc410813-2155-4eb9-9911-f223ed49916d"}
+[07-Dec-2025 17:07:36 Asia/Jakarta] CURL Error: 
+[07-Dec-2025 17:30:48 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:49 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:50 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:53 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:53 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:53 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:54 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:54 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:54 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:54 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:54 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:54 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:54 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:54 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:55 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:55 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:55 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:30:55 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:31:55 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:06 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:07 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:08 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:08 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:08 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:08 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:09 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:09 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:10 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:22 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:23 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:23 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:23 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:23 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:23 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:32:23 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:33:22 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:33:40 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:33:41 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:33:41 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:33:41 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:33:41 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:33:56 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:34:19 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:34:19 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:26 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:26 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:28 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:30 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:30 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:30 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:30 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:31 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:31 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:31 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:31 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:31 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:31 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:31 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 17:35:31 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 18:54:49 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 18:54:50 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 18:54:50 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 18:54:50 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 18:54:50 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 18:54:50 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
+[07-Dec-2025 18:54:51 Asia/Jakarta] Database error: Unknown column 'notes' in 'field list'
